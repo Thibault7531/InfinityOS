@@ -1,0 +1,11 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "Debug-x86_64",
+      "displayName": "Debug x86_64",
+      "description": "x86_64 Debug Build",
+      "toolchainFile": "toolchain.cmake"
+    }
+  ]
+}
