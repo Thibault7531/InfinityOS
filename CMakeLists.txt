@@ -13,10 +13,17 @@ add_compile_options(
         -m32
 )
 
+file(GLOB_RECURSE SourceFiles
+     "Kernel/*.h"
+     "Kernel/*.cpp"
+)
+
 add_executable(InfinityOS.bin
                Platform/x86_64/boot.S
-               Kernel/main.cpp
+               ${SourceFiles}
 )
+
+target_include_directories(InfinityOS.bin PUBLIC Kernel)
 
 target_link_options(InfinityOS.bin PRIVATE
                     -T ${CMAKE_SOURCE_DIR}/Platform/x86_64/linker.ld

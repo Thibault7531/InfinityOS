@@ -1,0 +1,1 @@
+qemu-system-i386 -kernel cmake-build-debug/InfinityOS.bin

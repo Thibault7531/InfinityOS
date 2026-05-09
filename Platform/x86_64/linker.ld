@@ -4,6 +4,15 @@ SECTIONS
 {
     . = 1M;
 
+    .header : AT(ADDR(.header))
+    {
+        _header_start = .;
+        KEEP(*(.multiboot))
+        _header_end = .;
+    }
+
+    ASSERT(_header_end - 1M <= 8192, "Error: Multiboot header too far from start!")
+
     .text : ALIGN(4K)
     {
         KEEP(*(.multiboot))
