@@ -40,8 +40,17 @@ namespace Infinity
         {
             if (*text == '\n')
             {
-                if (!SetCursor(0, m_CursorY + 1)) SetCursor(0, 0);
+                if (!SetCursor(0, m_CursorY + 1))
+                {
+                    if (m_Mode == Mode::Rollover) SetCursor(0, 0);
+                    else
+                    {
+                        AddLine();
+                        SetCursor(0, m_SizeY - 1);
+                    }
+                }
                 text++;
+                ClearLine();
             }
             else
             {
@@ -51,7 +60,15 @@ namespace Infinity
 
                 if (!SetCursor(m_CursorX+1, m_CursorY))
                 {
-                    if (!SetCursor(0, m_CursorY+1)) SetCursor(0, 0);
+                    if (!SetCursor(0, m_CursorY+1))
+                    {
+                        if (m_Mode == Mode::Rollover) SetCursor(0, 0);
+                        else
+                        {
+                            AddLine();
+                            SetCursor(0, m_SizeY - 1);
+                        }
+                    }
                 }
             }
         }
@@ -113,5 +130,31 @@ namespace Infinity
     {
         m_BackgroundColor = bg;
         m_ForegroundColor = fg;
+    }
+
+    void Terminal::AddLine()
+    {
+        for (uint32_t i = 0; i < m_SizeY - 1; i++)
+        {
+            for (uint32_t j = 0; j < m_SizeX; j++)
+            {
+                m_Address[2 * (i*m_SizeX + j)] = m_Address[2 * ((i+1)*m_SizeX + j)];
+                m_Address[2 * (i*m_SizeX + j) + 1] = m_Address[2 * ((i+1)*m_SizeX + j) + 1];
+            }
+        }
+        for (uint32_t i = 0; i < m_SizeX; i++)
+        {
+            m_Address[2 * ((m_SizeY - 1)*m_SizeX + i)] = ' ';
+            m_Address[2 * ((m_SizeY - 1)*m_SizeX + i) + 1] = 0x07;
+        }
+    }
+
+    void Terminal::ClearLine()
+    {
+        for (uint32_t i = 0; i < m_SizeX; i++)
+        {
+            m_Address[2 * (m_CursorY*m_SizeX + i)] = ' ';
+            m_Address[2 * (m_CursorY*m_SizeX + i) + 1] = 0x07;
+        }
     }
 }

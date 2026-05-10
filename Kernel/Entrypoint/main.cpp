@@ -1,4 +1,4 @@
-#include "../Terminal/Terminal.h"
+#include "Terminal/Terminal.h"
 
 extern "C" {
 
@@ -10,6 +10,7 @@ namespace Infinity
         Terminal terminal;
 
         terminal.Init();
+        terminal.SetMode(Terminal::Mode::NewLine);
         terminal.HideCursor();
         terminal.SetColor(Terminal::Color::DarkGray, Terminal::Color::White);
         terminal.Fill(Terminal::Color::DarkGray);

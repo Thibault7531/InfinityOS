@@ -27,6 +27,12 @@ namespace Infinity
             White = 15
         };
 
+        enum class Mode
+        {
+            Rollover = 0,
+            NewLine = 1
+        };
+
     public:
         Terminal() = default;
         ~Terminal() = default;
@@ -47,6 +53,12 @@ namespace Infinity
         void SetForegroundColor(Color color);
         void SetColor(Color bg, Color fg);
 
+        void SetMode(Mode mode) { m_Mode = mode; }
+
+    private:
+        void AddLine();
+        void ClearLine();
+
     private:
         volatile char* m_Address = reinterpret_cast<volatile char*>(0xb8000);
 
@@ -61,5 +73,7 @@ namespace Infinity
 
         Color m_BackgroundColor = Color::Black;
         Color m_ForegroundColor = Color::LightGray;
+
+        Mode m_Mode = Mode::Rollover;
     };
 }
