@@ -10,7 +10,10 @@ namespace Infinity
         Terminal terminal;
 
         terminal.Init();
-        terminal.Println("InfinityOS Experimental");
+        terminal.HideCursor();
+        terminal.SetColor(Terminal::Color::DarkGray, Terminal::Color::White);
+        terminal.Fill(Terminal::Color::DarkGray);
+        terminal.Println("InfinityOS - Experimental kernel");
 
         while(1);
     }
