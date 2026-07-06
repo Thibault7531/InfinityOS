@@ -34,3 +34,9 @@ target_link_options(InfinityOS.bin PRIVATE
                     -Wl,-m,elf_i386
                     -Wl,--build-id=none
 )
+
+add_custom_target(InfinityOS-Boot
+        COMMAND qemu-system-i386 -kernel ${CMAKE_SOURCE_DIR}/cmake-build-debug-x86_64/InfinityOS.bin
+        COMMENT Booting InfinityOS
+)
+add_dependencies(InfinityOS-Boot InfinityOS.bin)
