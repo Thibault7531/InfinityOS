@@ -19,14 +19,14 @@ file(GLOB_RECURSE SourceFiles
 )
 
 add_executable(InfinityOS.bin
-               Platform/x86_64/boot.S
+               Platform/x86/boot.S
                ${SourceFiles}
 )
 
 target_include_directories(InfinityOS.bin PUBLIC Kernel)
 
 target_link_options(InfinityOS.bin PRIVATE
-                    -T ${CMAKE_SOURCE_DIR}/Platform/x86_64/linker.ld
+                    -T ${CMAKE_SOURCE_DIR}/Platform/x86/linker.ld
                     -fuse-ld=lld
                     -nostdlib
                     -static
@@ -36,7 +36,7 @@ target_link_options(InfinityOS.bin PRIVATE
 )
 
 add_custom_target(InfinityOS-Boot
-        COMMAND qemu-system-i386 -kernel ${CMAKE_SOURCE_DIR}/cmake-build-debug-x86_64/InfinityOS.bin
+        COMMAND qemu-system-i386 -kernel ${CMAKE_SOURCE_DIR}/cmake-build-debug-x86/InfinityOS.bin
         COMMENT Booting InfinityOS
 )
 add_dependencies(InfinityOS-Boot InfinityOS.bin)
