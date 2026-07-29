@@ -145,7 +145,7 @@ namespace Infinity
         for (uint32_t i = 0; i < m_SizeX; i++)
         {
             m_Address[2 * ((m_SizeY - 1)*m_SizeX + i)] = ' ';
-            m_Address[2 * ((m_SizeY - 1)*m_SizeX + i) + 1] = 0x07;
+            m_Address[2 * ((m_SizeY - 1)*m_SizeX + i) + 1] = static_cast<uint8_t>(m_BackgroundColor) << 4;
         }
     }
 
@@ -154,7 +154,7 @@ namespace Infinity
         for (uint32_t i = 0; i < m_SizeX; i++)
         {
             m_Address[2 * (m_CursorY*m_SizeX + i)] = ' ';
-            m_Address[2 * (m_CursorY*m_SizeX + i) + 1] = 0x07;
+            m_Address[2 * (m_CursorY*m_SizeX + i) + 1] = static_cast<uint8_t>(m_BackgroundColor) << 4;
         }
     }
 }

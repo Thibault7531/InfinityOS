@@ -14,7 +14,7 @@ namespace Infinity
         terminal.HideCursor();
         terminal.SetColor(Terminal::Color::DarkGray, Terminal::Color::White);
         terminal.Fill(Terminal::Color::DarkGray);
-        terminal.Print("InfinityOS - Experimental x86 kernel");
+        terminal.Println("InfinityOS - Experimental x86 kernel");
 
         while(1);
     }
