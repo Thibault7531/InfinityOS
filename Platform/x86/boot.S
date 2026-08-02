@@ -33,6 +33,7 @@ _start:
     # Ensure interrupts are disabled
     cli
 
+    call kernel_init
     call kernel_main
 
     cli

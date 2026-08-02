@@ -26,6 +26,14 @@ SECTIONS
         *(.rodata.*)
     }
 
+    .init_array : ALIGN(4)
+    {
+        __init_array_start = .;
+        KEEP(*(.init_array .init_array.*))
+        KEEP(*(.ctors .ctors.*))
+        __init_array_end = .;
+    }
+
     .data : ALIGN(4K)
     {
         *(.data)

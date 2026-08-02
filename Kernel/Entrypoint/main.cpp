@@ -2,8 +2,23 @@
 
 extern "C" {
 
+typedef void (*ctor_func_t)(void);
+
+extern ctor_func_t __init_array_start[];
+extern ctor_func_t __init_array_end[];
+
 namespace Infinity
 {
+
+    void kernel_init()
+    {
+        uintptr_t count = (uintptr_t)(__init_array_end - __init_array_start);
+
+        for (uintptr_t i = 0; i < count; i++)
+        {
+            __init_array_start[i]();
+        }
+    }
 
     void kernel_main()
     {
