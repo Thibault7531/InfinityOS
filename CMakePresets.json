@@ -5,7 +5,15 @@
       "name": "Debug-x86",
       "displayName": "Debug x86",
       "description": "x86 Debug Build",
-      "toolchainFile": "toolchain.cmake"
+      "toolchainFile": "Toolchains/x86.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "Debug-Arm32",
+      "displayName": "Debug Arm32",
+      "description": "Arm32 Debug Build",
+      "toolchainFile": "Toolchains/Arm32.cmake",
+      "generator": "Ninja"
     }
   ]
 }

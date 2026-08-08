@@ -31,6 +31,13 @@ namespace Infinity
         terminal.Fill(Terminal::Color::DarkGray);
         terminal.Println("InfinityOS - Experimental x86 kernel");
 
+        // For Arm testing
+        volatile uint8_t* uart = (uint8_t*) 0x09000000;
+
+        *uart = 'A';
+        uart++;
+        *uart = 'B';
+
         while(1);
     }
 
