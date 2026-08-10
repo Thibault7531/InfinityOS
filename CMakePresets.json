@@ -2,17 +2,17 @@
   "version": 6,
   "configurePresets": [
     {
-      "name": "Debug-x86",
-      "displayName": "Debug x86",
-      "description": "x86 Debug Build",
-      "toolchainFile": "Toolchains/x86.cmake",
+      "name": "Debug-x86_64",
+      "displayName": "Debug x86_64",
+      "description": "x86_64 Debug Build",
+      "toolchainFile": "Toolchains/x86_64.cmake",
       "generator": "Ninja"
     },
     {
-      "name": "Debug-Arm32",
-      "displayName": "Debug Arm32",
-      "description": "Arm32 Debug Build",
-      "toolchainFile": "Toolchains/Arm32.cmake",
+      "name": "Debug-AArch64",
+      "displayName": "Debug AArch64",
+      "description": "AArch64 Debug Build",
+      "toolchainFile": "Toolchains/AArch64.cmake",
       "generator": "Ninja"
     }
   ]
