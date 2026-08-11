@@ -34,8 +34,53 @@ namespace Infinity::Graphics
         return s_Framebuffer->pitch;
     }
 
+    void Framebuffer::Clear()
+    {
+        for (uint64_t y = 0; y < s_Framebuffer->height; y++)
+        {
+            for (uint64_t x = 0; x < s_Framebuffer->width; x++)
+            {
+                SetPixel(x, y, 0, 0, 0);
+            }
+        }
+    }
+
+    void Framebuffer::Fill(uint32_t color)
+    {
+        for (uint64_t y = 0; y < s_Framebuffer->height; y++)
+        {
+            for (uint64_t x = 0; x < s_Framebuffer->width; x++)
+            {
+                SetPixel(x, y, color);
+            }
+        }
+    }
+
+    void Framebuffer::ShiftUp(uint64_t pixels)
+    {
+        for (uint64_t y = 0; y < s_Framebuffer->height - pixels; y++)
+        {
+            for (uint64_t x = 0; x < s_Framebuffer->width; x++)
+            {
+                static_cast<uint32_t*>(s_Framebuffer->address)[y * s_Framebuffer->pitch / 4 + x] = static_cast<uint32_t*>(s_Framebuffer->address)[(y + pixels) * s_Framebuffer->pitch / 4 + x];
+            }
+        }
+        for (uint64_t y = s_Framebuffer->height - pixels; y < s_Framebuffer->height; y++)
+        {
+            for (uint64_t x = 0; x < s_Framebuffer->width; x++)
+            {
+                SetPixel(x, y, 0, 0, 0);
+            }
+        }
+    }
+
+    void Framebuffer::SetPixel(uint64_t x, uint64_t y, uint32_t color)
+    {
+        static_cast<uint32_t*>(s_Framebuffer->address)[y * s_Framebuffer->pitch / 4 + x] = color;
+    }
+
     void Framebuffer::SetPixel(uint64_t x, uint64_t y, uint8_t red, uint8_t green, uint8_t blue)
     {
-        static_cast<uint32_t*>(s_Framebuffer->address)[y * s_Framebuffer->pitch / 4 + x] = (red << 16) | (green << 8) | blue;
+        SetPixel(x, y, (red << 16) | (green << 8) | blue);
     }
 }

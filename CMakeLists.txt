@@ -66,7 +66,10 @@ elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL aarch64)
     )
 endif ()
 
-target_include_directories(InfinityOS.elf PUBLIC Kernel)
+target_include_directories(InfinityOS.elf PUBLIC
+                           Kernel
+                           Vendor/font8x16
+)
 
 set(ISO_DIR "${CMAKE_BINARY_DIR}/iso_root")
 set(ISO_IMAGE "${CMAKE_BINARY_DIR}/InfinityOS.iso")

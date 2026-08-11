@@ -1,37 +1,29 @@
 #include "Terminal.h"
 
 #include "Assembly/IO.h"
+#include "Graphics/Framebuffer.h"
+
+#define FONT8x16_IMPLEMENTATION
+#include <font8x16.h>
 
 namespace Infinity
 {
     void Terminal::Init()
     {
-        Clear();
-        ShowCursor();
+        m_SizeX = Graphics::Framebuffer::GetWidth()/8;
+        m_SizeY = Graphics::Framebuffer::GetHeight()/16;
+
+        Graphics::Framebuffer::Clear();
     }
 
     void Terminal::Clear()
     {
-        for (uint32_t i = 0; i < m_SizeY; i++)
-        {
-            for (uint32_t j = 0; j < m_SizeX; j++)
-            {
-                m_Address[2 * (i*m_SizeX + j)] = ' ';
-                m_Address[2 * (i*m_SizeX + j) + 1] = 0x07;
-            }
-        }
+        Graphics::Framebuffer::Clear();
     }
 
-    void Terminal::Fill(Color color)
+    void Terminal::Fill(uint8_t red, uint8_t green, uint8_t blue)
     {
-        for (uint32_t i = 0; i < m_SizeY; i++)
-        {
-            for (uint32_t j = 0; j < m_SizeX; j++)
-            {
-                m_Address[2 * (i*m_SizeX + j)] = ' ';
-                m_Address[2 * (i*m_SizeX + j) + 1] = static_cast<uint8_t>(m_ForegroundColor) | static_cast<uint8_t>(color) << 4;
-            }
-        }
+        Graphics::Framebuffer::Fill((red << 16) | (green << 8) | blue);
     }
 
     void Terminal::Print(const char* text)
@@ -54,8 +46,7 @@ namespace Infinity
             }
             else
             {
-                m_Address[2 * (m_CursorY*m_SizeX + m_CursorX)] = *text;
-                m_Address[2 * (m_CursorY*m_SizeX + m_CursorX) + 1] = static_cast<uint8_t>(m_ForegroundColor) | static_cast<uint8_t>(m_BackgroundColor) << 4;
+                PutChar(*text, m_CursorX, m_CursorY);
                 text++;
 
                 if (!SetCursor(m_CursorX+1, m_CursorY))
@@ -87,74 +78,51 @@ namespace Infinity
         m_CursorX = x;
         m_CursorY = y;
 
-        uint16_t pos = y * m_SizeX + x;
-        Assembly::outb(0x3D4, 0X0F);
-        Assembly::outb(0x3D5, (uint8_t) (pos & 0xFF));
-        Assembly::outb(0x3D4, 0X0E);
-        Assembly::outb(0x3D5, (uint8_t) ((pos >> 8) & 0xFF));
-
         return true;
     }
 
-    void Terminal::SetCursorShape(uint8_t start, uint8_t end)
+    void Terminal::SetBackgroundColor(uint8_t red, uint8_t green, uint8_t blue)
     {
-        m_CursorStart = start;
-        m_CursorEnd = end;
+        m_BackgroundColor = (red << 16) | (green << 8) | blue;
     }
 
-    void Terminal::ShowCursor()
+    void Terminal::SetForegroundColor(uint8_t red, uint8_t green, uint8_t blue)
     {
-        Assembly::outb(0x3D4, 0X0A);
-        Assembly::outb(0x3D5, (Assembly::inb(0X3D5) & 0xC0) | m_CursorStart);
-        Assembly::outb(0x3D4, 0X0B);
-        Assembly::outb(0x3D5, (Assembly::inb(0X3D5) & 0xE0) | m_CursorEnd);
+        m_ForegroundColor = (red << 16) | (green << 8) | blue;
     }
 
-    void Terminal::HideCursor()
+    void Terminal::SetColor(uint8_t bgRed, uint8_t bgGreen, uint8_t bgBlue, uint8_t fgRed, uint8_t fgGreen, uint8_t fgBlue)
     {
-        Assembly::outb(0x3D4, 0X0A);
-        Assembly::outb(0x3D5, 0X20);
-    }
-
-    void Terminal::SetBackgroundColor(Color color)
-    {
-        m_BackgroundColor = color;
-    }
-
-    void Terminal::SetForegroundColor(Color color)
-    {
-        m_ForegroundColor = color;
-    }
-
-    void Terminal::SetColor(Color bg, Color fg)
-    {
-        m_BackgroundColor = bg;
-        m_ForegroundColor = fg;
+        SetBackgroundColor(bgRed, bgGreen, bgBlue);
+        SetForegroundColor(fgRed, fgGreen, fgBlue);
     }
 
     void Terminal::AddLine()
     {
-        for (uint32_t i = 0; i < m_SizeY - 1; i++)
-        {
-            for (uint32_t j = 0; j < m_SizeX; j++)
-            {
-                m_Address[2 * (i*m_SizeX + j)] = m_Address[2 * ((i+1)*m_SizeX + j)];
-                m_Address[2 * (i*m_SizeX + j) + 1] = m_Address[2 * ((i+1)*m_SizeX + j) + 1];
-            }
-        }
-        for (uint32_t i = 0; i < m_SizeX; i++)
-        {
-            m_Address[2 * ((m_SizeY - 1)*m_SizeX + i)] = ' ';
-            m_Address[2 * ((m_SizeY - 1)*m_SizeX + i) + 1] = static_cast<uint8_t>(m_BackgroundColor) << 4;
-        }
+        Graphics::Framebuffer::ShiftUp(16);
     }
 
     void Terminal::ClearLine()
     {
         for (uint32_t i = 0; i < m_SizeX; i++)
         {
-            m_Address[2 * (m_CursorY*m_SizeX + i)] = ' ';
-            m_Address[2 * (m_CursorY*m_SizeX + i) + 1] = static_cast<uint8_t>(m_BackgroundColor) << 4;
+            PutChar(' ', i, m_CursorY, 0x0, 0x0);
+        }
+    }
+
+    void Terminal::PutChar(char character, uint32_t x, uint32_t y)
+    {
+        PutChar(character, x, y, m_ForegroundColor, m_BackgroundColor);
+    }
+
+    void Terminal::PutChar(char character, uint32_t x, uint32_t y, uint32_t fg, uint32_t bg)
+    {
+        for (uint64_t ychar = 0; ychar < 16; ychar++)
+        {
+            for (uint64_t xchar = 0; xchar < 8; xchar++)
+            {
+                (font8x16[character][ychar] >> (8-xchar)) & 1 ? Graphics::Framebuffer::SetPixel(x*8 + xchar, y*16 + ychar, fg) : Graphics::Framebuffer::SetPixel(x*8 + xchar, y*16 + ychar, bg);
+            }
         }
     }
 }

@@ -35,46 +35,18 @@ namespace Infinity
     void kernel_main()
     {
 
-        if (LIMINE_BASE_REVISION_SUPPORTED(limine_base_revision) == false)
-        {
-            Assembly::Halt();
-        }
-        if (!Graphics::Framebuffer::Initialize())
+        if (LIMINE_BASE_REVISION_SUPPORTED(limine_base_revision) == false || !Graphics::Framebuffer::Initialize())
         {
             Assembly::Halt();
         }
 
-        uint64_t width = Graphics::Framebuffer::GetWidth();
-        uint64_t height = Graphics::Framebuffer::GetHeight();
-        uint64_t pitch = Graphics::Framebuffer::GetPitch();
-        for (uint64_t y = 0; y < height; y++)
-        {
-            for (uint64_t x = 0; x < width; x++)
-            {
-                uint64_t nX = x * 255 / width;
-                uint64_t nY = y * 255 / height;
-                Graphics::Framebuffer::SetPixel(x, y, 0, nY, nX);
-            }
-        }
-
-        /*
-        // To be reimplemented for framebuffers
         Terminal terminal;
 
         terminal.Init();
         terminal.SetMode(Terminal::Mode::NewLine);
-        terminal.HideCursor();
-        terminal.SetColor(Terminal::Color::DarkGray, Terminal::Color::White);
-        terminal.Fill(Terminal::Color::DarkGray);
-        terminal.Println("InfinityOS - Experimental x86 kernel");
-
-        // For Arm testing
-        volatile uint8_t* uart = reinterpret_cast<uint8_t*>(0x09000000);
-
-        *uart = 'A';
-        uart++;
-        *uart = 'B';
-        **/
+        terminal.SetColor(80, 80, 80, 255, 255, 255);
+        terminal.Println("InfinityOS - Experimental cross-platform kernel");
+        terminal.SetColor(0, 0, 0, 255, 255, 255);
 
         while(true);
     }

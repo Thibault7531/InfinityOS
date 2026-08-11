@@ -40,18 +40,15 @@ namespace Infinity
         void Init();
 
         void Clear();
-        void Fill(Color color);
+        void Fill(uint8_t red, uint8_t green, uint8_t blue);
         void Print(const char* text);
         void Println(const char* text);
 
         bool SetCursor(uint32_t x, uint32_t y);
-        void SetCursorShape(uint8_t start, uint8_t end);
-        void ShowCursor();
-        void HideCursor();
 
-        void SetBackgroundColor(Color color);
-        void SetForegroundColor(Color color);
-        void SetColor(Color bg, Color fg);
+        void SetBackgroundColor(uint8_t red, uint8_t green, uint8_t blue);
+        void SetForegroundColor(uint8_t red, uint8_t green, uint8_t blue);
+        void SetColor(uint8_t bgRed, uint8_t bgGreen, uint8_t bgBlue, uint8_t fgRed, uint8_t fgGreen, uint8_t fgBlue);
 
         void SetMode(Mode mode) { m_Mode = mode; }
 
@@ -59,20 +56,18 @@ namespace Infinity
         void AddLine();
         void ClearLine();
 
-    private:
-        volatile char* m_Address = reinterpret_cast<volatile char*>(0xb8000);
+        void PutChar(char character, uint32_t x, uint32_t y);
+        void PutChar(char character, uint32_t x, uint32_t y, uint32_t fg, uint32_t bg);
 
+    private:
         uint32_t m_SizeX = 80;
         uint32_t m_SizeY = 25;
 
         uint32_t m_CursorX = 0;
         uint32_t m_CursorY = 0;
 
-        uint8_t m_CursorStart = 14;
-        uint8_t m_CursorEnd = 15;
-
-        Color m_BackgroundColor = Color::Black;
-        Color m_ForegroundColor = Color::LightGray;
+        uint32_t m_BackgroundColor = 0;
+        uint32_t m_ForegroundColor = 0xFFFFFFFF;
 
         Mode m_Mode = Mode::Rollover;
     };
