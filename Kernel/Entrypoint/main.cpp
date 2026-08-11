@@ -1,4 +1,5 @@
 #include "Assembly/CPU.h"
+#include "Graphics/Framebuffer.h"
 #include "Limine/limine.h"
 #include "Terminal/Terminal.h"
 
@@ -11,12 +12,6 @@ extern ctor_func_t __init_array_end[];
 
 __attribute__((used, section(".limine_requests")))
 static volatile uint64_t limine_base_revision[] = LIMINE_BASE_REVISION(6);
-
-__attribute__((used, section(".limine_requests")))
-static volatile struct limine_framebuffer_request framebuffer_request = {
-    .id = LIMINE_FRAMEBUFFER_REQUEST_ID,
-    .revision = 0
-};
 
 __attribute__((used, section(".limine_requests_start")))
 static volatile uint64_t limine_requests_start_marker[] = LIMINE_REQUESTS_START_MARKER;
@@ -44,20 +39,21 @@ namespace Infinity
         {
             Assembly::Halt();
         }
-        if (framebuffer_request.response == nullptr || framebuffer_request.response->framebuffer_count < 1)
+        if (!Graphics::Framebuffer::Initialize())
         {
             Assembly::Halt();
         }
 
-        struct limine_framebuffer* framebuffer = framebuffer_request.response->framebuffers[0];
-        volatile uint32_t* p_fb = static_cast<uint32_t*>(framebuffer->address);
-        for (uint32_t y = 0; y < framebuffer->height; y++)
+        uint64_t width = Graphics::Framebuffer::GetWidth();
+        uint64_t height = Graphics::Framebuffer::GetHeight();
+        uint64_t pitch = Graphics::Framebuffer::GetPitch();
+        for (uint64_t y = 0; y < height; y++)
         {
-            for (int32_t x = 0; x < framebuffer->width; x++)
+            for (uint64_t x = 0; x < width; x++)
             {
-                uint32_t nX = x * 255 / framebuffer->width;
-                uint32_t nY = y * 255 / framebuffer->height;
-                p_fb[y * (framebuffer->pitch / 4) + x] = (nY << 8) | nX;
+                uint64_t nX = x * 255 / width;
+                uint64_t nY = y * 255 / height;
+                Graphics::Framebuffer::SetPixel(x, y, 0, nY, nX);
             }
         }
 
