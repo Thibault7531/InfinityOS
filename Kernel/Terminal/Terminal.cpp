@@ -1,6 +1,6 @@
 #include "Terminal.h"
 
-#include "Assembly/IO.h"
+#include "Core/Assembly/IO.h"
 #include "Graphics/Framebuffer.h"
 
 #define FONT8x16_IMPLEMENTATION

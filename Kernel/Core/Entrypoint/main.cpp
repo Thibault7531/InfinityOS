@@ -1,4 +1,5 @@
-#include "Assembly/CPU.h"
+#include "Core/Assembly/CPU.h"
+#include "Core/GDT/GDT.h"
 #include "Graphics/Framebuffer.h"
 #include "Limine/limine.h"
 #include "Terminal/Terminal.h"
@@ -34,11 +35,11 @@ namespace Infinity
 
     void kernel_main()
     {
-
         if (LIMINE_BASE_REVISION_SUPPORTED(limine_base_revision) == false || !Graphics::Framebuffer::Initialize())
         {
             Assembly::Halt();
         }
+        GDT::Init();
 
         Terminal terminal;
 

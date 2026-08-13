@@ -5,7 +5,8 @@
 __attribute__((used, section(".limine_requests")))
 static volatile struct limine_framebuffer_request s_FramebufferRequest = {
     .id = LIMINE_FRAMEBUFFER_REQUEST_ID,
-    .revision = 0
+    .revision = 0,
+    .response = nullptr
 };
 
 namespace Infinity::Graphics
