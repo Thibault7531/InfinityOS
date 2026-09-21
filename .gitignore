@@ -1,2 +1,4 @@
 # IDE directories
 .idea
+build
+target
