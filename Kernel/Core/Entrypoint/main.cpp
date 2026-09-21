@@ -48,6 +48,10 @@ namespace Infinity
         terminal.SetColor(80, 80, 80, 255, 255, 255);
         terminal.Println("InfinityOS - Experimental cross-platform kernel");
         terminal.SetColor(0, 0, 0, 255, 255, 255);
+        terminal.Println("Kernel initialized");
+        terminal.Print("Testing printing integer: ");
+        terminal.PrintInt(123456789);
+        terminal.Println();
 
         while(true);
     }

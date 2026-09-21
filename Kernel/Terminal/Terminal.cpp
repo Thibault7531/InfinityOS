@@ -71,6 +71,39 @@ namespace Infinity
         Print("\n");
     }
 
+    void Terminal::PrintInt(int64_t value, uint32_t base)
+    {
+        char buffer[50];
+        uint32_t i = 0;
+
+        bool isNeg = value < 0;
+        uint64_t absValue = isNeg ? -value : value;
+
+        while (absValue != 0)
+        {
+            buffer[i++] = absValue%base + '0';
+            absValue /= base;
+        }
+
+        if (isNeg) buffer[i++] = '-';
+        buffer[i] = '\0';
+
+        for (uint32_t t = 0; t < i/2; t++)
+        {
+            buffer[t] ^= buffer[i-t-1];
+            buffer[i-t-1] ^= buffer[t];
+            buffer[t] ^= buffer[i-t-1];
+        }
+
+        if (value == 0)
+        {
+            buffer[0] = '0';
+            buffer[1] = '\0';
+        }
+
+        Print(reinterpret_cast<const char*>(&buffer));
+    }
+
     bool Terminal::SetCursor(uint32_t x, uint32_t y)
     {
         if (x >= m_SizeX || y >= m_SizeY)

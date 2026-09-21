@@ -42,7 +42,8 @@ namespace Infinity
         void Clear();
         void Fill(uint8_t red, uint8_t green, uint8_t blue);
         void Print(const char* text);
-        void Println(const char* text);
+        void Println(const char* text = "");
+        void PrintInt(int64_t value, uint32_t base = 10);
 
         bool SetCursor(uint32_t x, uint32_t y);
 
