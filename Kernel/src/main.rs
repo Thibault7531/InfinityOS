@@ -28,26 +28,21 @@ fn panic(_info: &PanicInfo) -> ! {
 pub extern "C" fn _start() -> ! {
     assert!(BASE_REVISION.is_supported());
 
-    /**
-    if let Some(framebuffer_response) = FRAMBUFFER_REQUEST.response() {
-        if let Some(framebuffer) = framebuffer_response.framebuffers().first() {
-            let stride = (framebuffer.pitch / 4) as usize;
+    let framebufferOptn = Graphics::Framebuffer::Framebuffer::initialize();
+    if let None = framebufferOptn {
+        panic!("Failed to initialize framebuffer");
+    }
 
-            for y in 0..framebuffer.height as usize {
-                for x in 0..framebuffer.width as usize {
-                    let nx = (x * 255 / framebuffer.width as usize) as u32;
-                    let ny = (y * 255 / framebuffer.height as usize) as u32;
-                    let color = (ny << 8) | nx;
-                    unsafe  {
-                        framebuffer.address().cast::<u32>().add(y * stride + x).write(color);
-                    }
-                }
-            }
+    let framebuffer = framebufferOptn.unwrap();
+    framebuffer.Clear();
+    for y in 0..framebuffer.GetHeight() {
+        for x in 0..framebuffer.GetWidth() {
+            let nx = (x * 255 / framebuffer.GetWidth()) as u32;
+            let ny = (y * 255 / framebuffer.GetHeight()) as u32;
+            let color = (ny << 8) | nx;
+            framebuffer.SetPixel(x, y, color);
         }
     }
-    */
-    Graphics::Framebuffer::Framebuffer::Initialize();
-    Graphics::Framebuffer::Framebuffer::Fill(0b00000000111111111111111111111111);
 
     loop {}
 }
