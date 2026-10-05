@@ -1,4 +1,6 @@
 # IDE directories
-.idea
 build
 target
+
+.idea
+!.idea/workspace.xml
