@@ -6,6 +6,7 @@ use Assembly::CPU::CPUAssemblyTrait;
 
 mod Assembly;
 mod Graphics;
+mod Terminal;
 
 #[used]
 #[unsafe(link_section = ".limine_requests_start")]
@@ -34,6 +35,7 @@ pub extern "C" fn _start() -> ! {
     }
 
     let framebuffer = framebufferOptn.unwrap();
+    /*
     framebuffer.Clear();
     for y in 0..framebuffer.GetHeight() {
         for x in 0..framebuffer.GetWidth() {
@@ -43,6 +45,13 @@ pub extern "C" fn _start() -> ! {
             framebuffer.SetPixel(x, y, color);
         }
     }
+    */
+    let mut terminal = Terminal::Terminal::Create(framebuffer);
+    terminal.SetMode(Terminal::Mode::Newline);
+    terminal.SetColor(80, 80, 80, 255, 255, 255);
+    terminal.PrintLn("InfinityOS Rusty Edition - Experimental cross-platform rust kernel");
+    terminal.SetColor(0, 0, 0, 255, 255, 255);
+    terminal.PrintLn("Kernel initialized");
 
     loop {}
 }

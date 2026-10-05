@@ -53,7 +53,7 @@ impl Framebuffer {
     }
 
     pub fn GetPixel(&self, x: u64, y: u64) -> u32 {
-        if x > self.GetWidth() || y > self.GetHeight() {
+        if x >= self.GetWidth() || y >= self.GetHeight() {
             return 0;
         }
         let stride = (self.GetPitch() / 4) as u64;
@@ -62,7 +62,7 @@ impl Framebuffer {
         }
     }
     pub fn SetPixel(&self, x: u64, y: u64, color: u32) {
-        if x > self.GetWidth() || y > self.GetHeight() {
+        if x >= self.GetWidth() || y >= self.GetHeight() {
             return;
         }
         let stride = (self.GetPitch() / 4) as u64;

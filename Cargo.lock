@@ -6,8 +6,15 @@ version = 4
 name = "infinityos-kernel"
 version = "0.0.0"
 dependencies = [
+ "libbaremetal-unifont",
  "limine",
 ]
+
+[[package]]
+name = "libbaremetal-unifont"
+version = "0.1.0+unifont-17.0.01"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6902ee0dacd225cdb63f5378afbf9e91295bf66f8380c8127d930077182b29cd"
 
 [[package]]
 name = "limine"

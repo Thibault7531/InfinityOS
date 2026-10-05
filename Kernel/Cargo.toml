@@ -6,3 +6,4 @@ build = "build.rs"
 
 [dependencies]
 limine = "0.6.5"
+libbaremetal-unifont = { version = "0.1.0+unifont-17.0.01", default-features = false }

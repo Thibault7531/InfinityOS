@@ -40,11 +40,16 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Fixed framebuffer out of bounds access and finished porting framebuffer implementation.">
-      <change afterPath="$PROJECT_DIR$/scripts/run-aarch64.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/run-x86_64.sh" afterDir="false" />
+    <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Added scripts to automatically launch kernel in QEMU">
+      <change afterPath="$PROJECT_DIR$/Kernel/src/Terminal.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.cargo/config.toml" beforeDir="false" afterPath="$PROJECT_DIR$/.cargo/config.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/Cargo.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Graphics/Framebuffer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/Graphics/Framebuffer.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run-x86_64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run-x86_64.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/x86_64.json" beforeDir="false" afterPath="$PROJECT_DIR$/x86_64.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,8 +95,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///home/thibi/dev/InfinityOS/Kernel/Assembly/IO.h" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///home/thibi/dev/InfinityOS/Kernel/Entrypoint/main.cpp" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Kernel/Cargo.toml" root0="SKIP_INSPECTION" />
   </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="GMkLG1v1" />
@@ -103,60 +107,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.000000000000092" />
-      <entry key="S10" value="1.0000005434698418" />
-      <entry key="S30" value="1.0227838502805537" />
-      <entry key="S60" value="1.4206169164398519" />
-      <entry key="M2" value="3.2598982613768657" />
-      <entry key="M5" value="9.79802609508391" />
-      <entry key="M10" value="32.05599223762697" />
-      <entry key="M15" value="72.75059680570129" />
-      <entry key="M30" value="233.5863613413491" />
-      <entry key="H1" value="542.603908979866" />
-      <entry key="H2" value="1001.4080477041084" />
-      <entry key="H4" value="1494.4664592891434" />
-      <entry key="D1" value="2425.9427121584545" />
-      <entry key="W1" value="2968.275771633694" />
+      <entry key="MS500" value="1.000000445522002" />
+      <entry key="S2" value="1.0261038305713557" />
+      <entry key="S5" value="1.2829360700524257" />
+      <entry key="S10" value="2.004375680549072" />
+      <entry key="S30" value="8.278790266158275" />
+      <entry key="S60" value="23.88979074827135" />
+      <entry key="M2" value="52.2236140537768" />
+      <entry key="M5" value="92.03011689920177" />
+      <entry key="M10" value="115.25355164297207" />
+      <entry key="M15" value="126.22179563027747" />
+      <entry key="M30" value="148.57363382738998" />
+      <entry key="H1" value="246.59262109867865" />
+      <entry key="H2" value="590.7739615199091" />
+      <entry key="H4" value="1205.1059974896666" />
+      <entry key="D1" value="2711.7535111042175" />
+      <entry key="W1" value="3472.8476908687962" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="7.013000717684834E-83" />
-      <entry key="MS500" value="3.708350511083808E-17" />
-      <entry key="S2" value="7.803623861845859E-5" />
-      <entry key="S5" value="0.02294411630690182" />
-      <entry key="S10" value="0.17062156901707018" />
-      <entry key="S30" value="0.9614152353545504" />
-      <entry key="S60" value="1.6559068267801844" />
-      <entry key="M2" value="2.2157749504287203" />
-      <entry key="M5" value="2.961904084522135" />
-      <entry key="M10" value="7.19586194778183" />
-      <entry key="M15" value="14.914878272423932" />
-      <entry key="M30" value="44.025372025053684" />
-      <entry key="H1" value="98.65447165293911" />
-      <entry key="H2" value="172.80889958217148" />
-      <entry key="H4" value="246.41846652909794" />
-      <entry key="D1" value="403.47992245892897" />
-      <entry key="W1" value="531.6807710139757" />
+      <entry key="MS100" value="6.017575582375964E-67" />
+      <entry key="MS500" value="5.700124096967318E-14" />
+      <entry key="S2" value="4.8880015416913E-4" />
+      <entry key="S5" value="0.051907305776038165" />
+      <entry key="S10" value="0.36769922264396665" />
+      <entry key="S30" value="2.416039619028299" />
+      <entry key="S60" value="5.219502619508531" />
+      <entry key="M2" value="9.730671664763541" />
+      <entry key="M5" value="16.531131737945525" />
+      <entry key="M10" value="20.81686484191384" />
+      <entry key="M15" value="22.855830379724143" />
+      <entry key="M30" value="27.52896520984005" />
+      <entry key="H1" value="48.51123280430819" />
+      <entry key="H2" value="113.86707887705563" />
+      <entry key="H4" value="219.77333723563146" />
+      <entry key="D1" value="480.07138051007615" />
+      <entry key="W1" value="645.9332148717324" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.248200019694092E-5" />
-      <entry key="MS500" value="0.12656935091881164" />
-      <entry key="S2" value="0.5965196061691438" />
-      <entry key="S5" value="0.8337111537574172" />
-      <entry key="S10" value="1.0628353490888138" />
-      <entry key="S30" value="1.9315239540408777" />
-      <entry key="S60" value="3.0424598813945622" />
-      <entry key="M2" value="5.4531596196290435" />
-      <entry key="M5" value="12.743883747671765" />
-      <entry key="M10" value="39.22859869889484" />
-      <entry key="M15" value="87.6331911085273" />
-      <entry key="M30" value="277.56403316218365" />
-      <entry key="H1" value="641.2043092008557" />
-      <entry key="H2" value="1174.169320885931" />
-      <entry key="H4" value="1740.8510478098494" />
-      <entry key="D1" value="2829.4134531850123" />
-      <entry key="W1" value="3499.9548066829407" />
+      <entry key="MS100" value="0.9460576467255959" />
+      <entry key="MS500" value="0.9889709340769594" />
+      <entry key="S2" value="1.0092833914035384" />
+      <entry key="S5" value="1.2572728967843387" />
+      <entry key="S10" value="2.2558756617612037" />
+      <entry key="S30" value="10.558235172726727" />
+      <entry key="S60" value="28.974690679769452" />
+      <entry key="M2" value="61.83380929297747" />
+      <entry key="M5" value="108.48183201894514" />
+      <entry key="M10" value="136.0202627852768" />
+      <entry key="M15" value="149.04023144454317" />
+      <entry key="M30" value="176.078110895688" />
+      <entry key="H1" value="295.0782947348179" />
+      <entry key="H2" value="704.608598786126" />
+      <entry key="H4" value="1424.847736065174" />
+      <entry key="D1" value="3191.8135362467374" />
+      <entry key="W1" value="4118.778731088486" />
     </decayedShown>
   </component>
   <component name="NoctuleProjectWorkspaceSettings">
@@ -200,6 +204,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "CMake Application.InfinityOS.bin.executor": "Run",
     "CMake Debug.InfinityOS.executor": "Debug",
@@ -512,7 +517,8 @@
     <MESSAGE value="Added 64 bits support through limine boot protocol" />
     <MESSAGE value="Added ability to print integers in terminal" />
     <MESSAGE value="Fixed framebuffer out of bounds access and finished porting framebuffer implementation." />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed framebuffer out of bounds access and finished porting framebuffer implementation." />
+    <MESSAGE value="Added scripts to automatically launch kernel in QEMU" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added scripts to automatically launch kernel in QEMU" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
