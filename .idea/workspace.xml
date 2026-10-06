@@ -40,10 +40,17 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Implemented terminal abstraction and disabled SIMD ISA extensions for x86_64">
-      <change beforePath="$PROJECT_DIR$/.cargo/config.toml" beforeDir="false" afterPath="$PROJECT_DIR$/.cargo/config.toml" afterDir="false" />
+    <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Implemented stack smash protection">
+      <change afterPath="$PROJECT_DIR$/Kernel/src/x86_64/mod.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/CPU.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/Assembly/CPU.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/aarch64/CPU.rs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/aarch64/mod.rs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/Assembly/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/x86_64/CPU.rs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/x86_64/mod.rs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Kernel/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/build-x86_64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/build-x86_64.sh" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/run-x86_64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run-x86_64.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -101,61 +108,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000273" />
-      <entry key="MS500" value="1.0021389938206404" />
-      <entry key="S2" value="1.3611437647317515" />
-      <entry key="S5" value="2.3953051665208878" />
-      <entry key="S10" value="3.7784039380088057" />
-      <entry key="S30" value="7.859226410125476" />
-      <entry key="S60" value="13.433823723922465" />
-      <entry key="M2" value="24.67955448515611" />
-      <entry key="M5" value="48.98455779737719" />
-      <entry key="M10" value="86.75135871593999" />
-      <entry key="M15" value="127.60510536905346" />
-      <entry key="M30" value="229.68367446531755" />
-      <entry key="H1" value="382.22934246375655" />
-      <entry key="H2" value="725.6078867807125" />
-      <entry key="H4" value="1349.5813327348194" />
-      <entry key="D1" value="2984.777257394455" />
-      <entry key="W1" value="3807.1804334544804" />
+      <entry key="MS100" value="1.4579025829817926" />
+      <entry key="MS500" value="3.793623636181202" />
+      <entry key="S2" value="5.854414213958756" />
+      <entry key="S5" value="6.52376275768149" />
+      <entry key="S10" value="7.089378239849681" />
+      <entry key="S30" value="9.208940684966525" />
+      <entry key="S60" value="10.70506616253576" />
+      <entry key="M2" value="12.441929480931169" />
+      <entry key="M5" value="20.635541939786403" />
+      <entry key="M10" value="60.422164343703486" />
+      <entry key="M15" value="115.79760171094662" />
+      <entry key="M30" value="274.2039959302358" />
+      <entry key="H1" value="503.6800154956661" />
+      <entry key="H2" value="891.488293774695" />
+      <entry key="H4" value="1549.9232885611598" />
+      <entry key="D1" value="3324.0016687981874" />
+      <entry key="W1" value="4208.492929938565" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.5921496307079243E-137" />
-      <entry key="MS500" value="4.829480952089522E-28" />
-      <entry key="S2" value="1.818945236890825E-7" />
-      <entry key="S5" value="0.002886662380913078" />
-      <entry key="S10" value="0.07917724790772941" />
-      <entry key="S30" value="1.0193292872186208" />
-      <entry key="S60" value="2.5036122887046104" />
-      <entry key="M2" value="5.022994847036545" />
-      <entry key="M5" value="10.846006873616524" />
-      <entry key="M10" value="19.68468837978113" />
-      <entry key="M15" value="28.232676273604433" />
-      <entry key="M30" value="47.90111014082046" />
-      <entry key="H1" value="77.36480024665104" />
-      <entry key="H2" value="142.15302384991804" />
-      <entry key="H4" value="251.1206416088051" />
-      <entry key="D1" value="534.8577896546079" />
-      <entry key="W1" value="711.406323802572" />
+      <entry key="MS100" value="4.5567498993913064E-139" />
+      <entry key="MS500" value="2.1465007202047665E-28" />
+      <entry key="S2" value="1.210410715185916E-7" />
+      <entry key="S5" value="0.0017106970397105562" />
+      <entry key="S10" value="0.04136057349349205" />
+      <entry key="S30" value="0.3458296172190717" />
+      <entry key="S60" value="0.588072807826466" />
+      <entry key="M2" value="0.767191059931253" />
+      <entry key="M5" value="1.2137918384078272" />
+      <entry key="M10" value="4.921164751488019" />
+      <entry key="M15" value="11.382542160289947" />
+      <entry key="M30" value="33.4686381893706" />
+      <entry key="H1" value="70.71390951409192" />
+      <entry key="H2" value="139.87546786894387" />
+      <entry key="H4" value="254.231053103291" />
+      <entry key="D1" value="561.7636782835" />
+      <entry key="W1" value="748.9254985753015" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0029809750175011714" />
-      <entry key="MS500" value="0.3133206661934001" />
-      <entry key="S2" value="1.0522718529137927" />
-      <entry key="S5" value="2.2121465151613475" />
-      <entry key="S10" value="3.73322336977421" />
-      <entry key="S30" value="8.798580180199314" />
-      <entry key="S60" value="15.87158479146034" />
-      <entry key="M2" value="29.648881833453498" />
-      <entry key="M5" value="59.788726441973544" />
-      <entry key="M10" value="106.39695566238697" />
-      <entry key="M15" value="155.7987878084496" />
-      <entry key="M30" value="277.54908712247425" />
-      <entry key="H1" value="459.56149235038237" />
-      <entry key="H2" value="867.7261517961371" />
-      <entry key="H4" value="1600.66898622552" />
-      <entry key="D1" value="3519.622919767515" />
-      <entry key="W1" value="4518.58443679999" />
+      <entry key="MS100" value="1.367896294920234" />
+      <entry key="MS500" value="3.7438112609401073" />
+      <entry key="S2" value="5.83464287644383" />
+      <entry key="S5" value="6.515779079206608" />
+      <entry key="S10" value="7.114246166461973" />
+      <entry key="S30" value="9.516271947697692" />
+      <entry key="S60" value="11.260052829953388" />
+      <entry key="M2" value="13.187318632104928" />
+      <entry key="M5" value="21.8365046101877" />
+      <entry key="M10" value="65.32471259364455" />
+      <entry key="M15" value="127.1549682445915" />
+      <entry key="M30" value="307.63971813466276" />
+      <entry key="H1" value="574.359735803359" />
+      <entry key="H2" value="1031.328057426238" />
+      <entry key="H4" value="1804.1204574609355" />
+      <entry key="D1" value="3885.7525540253114" />
+      <entry key="W1" value="4957.415978554282" />
     </decayedShown>
   </component>
   <component name="NoctuleProjectWorkspaceSettings">
@@ -268,7 +275,7 @@
       <command value="cargo build" />
     </option>
   </component>
-  <component name="RunManager" selected="Cargo.Run x86_64">
+  <component name="RunManager" selected="Cargo.Run AArch64">
     <configuration name="InfinityOS" type="CMakeListConfigurationType" factoryName="CMakeListConfigurationFactory" temporary="true">
       <method v="2" />
     </configuration>
@@ -514,7 +521,8 @@
     <MESSAGE value="Fixed framebuffer out of bounds access and finished porting framebuffer implementation." />
     <MESSAGE value="Added scripts to automatically launch kernel in QEMU" />
     <MESSAGE value="Implemented terminal abstraction and disabled SIMD ISA extensions for x86_64" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented terminal abstraction and disabled SIMD ISA extensions for x86_64" />
+    <MESSAGE value="Implemented stack smash protection" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented stack smash protection" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

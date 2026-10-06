@@ -3,11 +3,11 @@
 #![cfg_attr(target_arch = "aarch64", feature(stdarch_aarch64_rand))]
 
 use core::panic::PanicInfo;
-use Assembly::CPU::CPUAssemblyTrait;
 
 mod Assembly;
 mod Graphics;
 mod Terminal;
+mod x86_64;
 
 #[used]
 #[unsafe(link_section = ".limine_requests_start")]
@@ -80,8 +80,11 @@ fn panic(_info: &PanicInfo) -> ! {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
-    unsafe { initStackCanary(); }
     assert!(BASE_REVISION.is_supported());
+    unsafe {
+        initStackCanary();
+        x86_64::init_gdt();
+    }
 
     let framebufferOptn = Graphics::Framebuffer::Framebuffer::initialize();
     if let None = framebufferOptn {
@@ -100,6 +103,10 @@ pub extern "C" fn _start() -> ! {
         }
     }
     terminal.PrintLn("Kernel initialized");
+
+    Assembly::CPU::halt();
+
+    terminal.PrintLn("Kernel resumed");
 
     loop {}
 }
