@@ -1,5 +1,6 @@
 #![no_std]
 #![no_main]
+#![cfg_attr(target_arch = "aarch64", feature(stdarch_aarch64_rand))]
 
 use core::panic::PanicInfo;
 use Assembly::CPU::CPUAssemblyTrait;
@@ -20,6 +21,58 @@ pub static BASE_REVISION: limine::BaseRevision = limine::BaseRevision::with_revi
 #[unsafe(link_section = ".limine_requests_end")]
 pub static _END_MARKER: limine::RequestsEndMarker = limine::RequestsEndMarker::new();
 
+#[unsafe(no_mangle)]
+pub static mut __stack_chk_guard: usize = 0x595a_5a59_5a5a_595a;
+
+#[unsafe(no_mangle)]
+pub extern "C" fn __stack_chk_fail() -> ! {
+    panic!("Stack smashing detected!");
+}
+
+pub unsafe fn getRandomU64() -> Option<u64> {
+    #[cfg(target_arch = "x86_64")]
+    {
+        let mut val = 0u64;
+        if core::arch::x86_64::_rdrand64_step(&mut val) == 1 {
+            return Some(val);
+        }
+    }
+
+    #[cfg(target_arch = "aarch64")]
+    {
+        let isar0: u64;
+
+        core::arch::asm!(
+            "mrs {}, id_aa64isar0_el1",
+            out(reg) isar0,
+            options(nomem, nostack)
+        );
+        if ((isar0 >> 60) & 0xF) >= 1 {
+            let mut val = 0u64;
+            if core::arch::aarch64::__rndr(&mut val) == 0 {
+                return Some(val);
+            }
+        }
+
+        let timer_val: u64;
+        core::arch::asm!(
+            "mrs {}, cntvct_el0",
+            out(reg) timer_val,
+            options(nomem, nostack)
+        );
+        return Some(timer_val ^ 0x595a_5a59_5a5a_595a);
+    }
+
+    None
+}
+
+#[inline(always)]
+pub unsafe fn initStackCanary() {
+    if let Some(rand_val) = getRandomU64() {
+        __stack_chk_guard = (rand_val as usize) & !0xFF;
+    }
+}
+
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
     loop {}
@@ -27,6 +80,7 @@ fn panic(_info: &PanicInfo) -> ! {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
+    unsafe { initStackCanary(); }
     assert!(BASE_REVISION.is_supported());
 
     let framebufferOptn = Graphics::Framebuffer::Framebuffer::initialize();
@@ -35,22 +89,16 @@ pub extern "C" fn _start() -> ! {
     }
 
     let framebuffer = framebufferOptn.unwrap();
-    /*
-    framebuffer.Clear();
-    for y in 0..framebuffer.GetHeight() {
-        for x in 0..framebuffer.GetWidth() {
-            let nx = (x * 255 / framebuffer.GetWidth()) as u32;
-            let ny = (y * 255 / framebuffer.GetHeight()) as u32;
-            let color = (ny << 8) | nx;
-            framebuffer.SetPixel(x, y, color);
-        }
-    }
-    */
     let mut terminal = Terminal::Terminal::Create(framebuffer);
     terminal.SetMode(Terminal::Mode::Newline);
     terminal.SetColor(80, 80, 80, 255, 255, 255);
     terminal.PrintLn("InfinityOS Rusty Edition - Experimental cross-platform rust kernel");
     terminal.SetColor(0, 0, 0, 255, 255, 255);
+    unsafe {
+        if (__stack_chk_guard != 0x595a_5a59_5a5a_595a) {
+            terminal.PrintLn("Stack canary randomized successfully")
+        }
+    }
     terminal.PrintLn("Kernel initialized");
 
     loop {}

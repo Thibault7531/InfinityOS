@@ -27,4 +27,4 @@ xorriso -as mkisofs \
 
 echo "ISO created: $ISO_FILE"
 
-qemu-system-x86_64 -cpu qemu64 -bios /usr/share/ovmf/x64/OVMF.4m.fd -cdrom build/x86_64/InfinityOS.iso -serial stdio
+qemu-system-x86_64 -cpu host -enable-kvm -bios /usr/share/ovmf/x64/OVMF.4m.fd -cdrom build/x86_64/InfinityOS.iso -serial stdio
