@@ -40,18 +40,10 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Implemented stack smash protection">
-      <change afterPath="$PROJECT_DIR$/Kernel/src/x86_64/mod.rs" afterDir="false" />
+    <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Implemented basic GDT for x86_64">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/CPU.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/Assembly/CPU.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/aarch64/CPU.rs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/aarch64/mod.rs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/Assembly/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/x86_64/CPU.rs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/Assembly/x86_64/mod.rs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/Terminal.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/Terminal.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Kernel/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/main.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/build-x86_64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/build-x86_64.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/run-x86_64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run-x86_64.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -108,61 +100,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4579025829817926" />
-      <entry key="MS500" value="3.793623636181202" />
-      <entry key="S2" value="5.854414213958756" />
-      <entry key="S5" value="6.52376275768149" />
-      <entry key="S10" value="7.089378239849681" />
-      <entry key="S30" value="9.208940684966525" />
-      <entry key="S60" value="10.70506616253576" />
-      <entry key="M2" value="12.441929480931169" />
-      <entry key="M5" value="20.635541939786403" />
-      <entry key="M10" value="60.422164343703486" />
-      <entry key="M15" value="115.79760171094662" />
-      <entry key="M30" value="274.2039959302358" />
-      <entry key="H1" value="503.6800154956661" />
-      <entry key="H2" value="891.488293774695" />
-      <entry key="H4" value="1549.9232885611598" />
-      <entry key="D1" value="3324.0016687981874" />
-      <entry key="W1" value="4208.492929938565" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000006327727" />
+      <entry key="S10" value="1.0000281127015485" />
+      <entry key="S30" value="1.0649938423452319" />
+      <entry key="S60" value="1.7415528769084068" />
+      <entry key="M2" value="5.201793734432238" />
+      <entry key="M5" value="22.13231074718325" />
+      <entry key="M10" value="54.986099575485675" />
+      <entry key="M15" value="95.40965507189814" />
+      <entry key="M30" value="234.2394657030599" />
+      <entry key="H1" value="471.8086348931587" />
+      <entry key="H2" value="874.168875489761" />
+      <entry key="H4" value="1548.7563539127714" />
+      <entry key="D1" value="3393.9815216526" />
+      <entry key="W1" value="4311.247455413932" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="4.5567498993913064E-139" />
-      <entry key="MS500" value="2.1465007202047665E-28" />
-      <entry key="S2" value="1.210410715185916E-7" />
-      <entry key="S5" value="0.0017106970397105562" />
-      <entry key="S10" value="0.04136057349349205" />
-      <entry key="S30" value="0.3458296172190717" />
-      <entry key="S60" value="0.588072807826466" />
-      <entry key="M2" value="0.767191059931253" />
-      <entry key="M5" value="1.2137918384078272" />
-      <entry key="M10" value="4.921164751488019" />
-      <entry key="M15" value="11.382542160289947" />
-      <entry key="M30" value="33.4686381893706" />
-      <entry key="H1" value="70.71390951409192" />
-      <entry key="H2" value="139.87546786894387" />
-      <entry key="H4" value="254.231053103291" />
-      <entry key="D1" value="561.7636782835" />
-      <entry key="W1" value="748.9254985753015" />
+      <entry key="MS100" value="2.0605226578275135E-22" />
+      <entry key="MS500" value="5.5670563966888035E-5" />
+      <entry key="S2" value="0.13811985272474303" />
+      <entry key="S5" value="0.6835327586417932" />
+      <entry key="S10" value="1.168846731859338" />
+      <entry key="S30" value="1.8157036276309229" />
+      <entry key="S60" value="2.76199610202458" />
+      <entry key="M2" value="5.34692929463914" />
+      <entry key="M5" value="13.17994155592226" />
+      <entry key="M10" value="22.74506273459618" />
+      <entry key="M15" value="30.58194307447579" />
+      <entry key="M30" value="52.92831316699309" />
+      <entry key="H1" value="91.73222065746687" />
+      <entry key="H2" value="162.45158966279848" />
+      <entry key="H4" value="279.2909521750073" />
+      <entry key="D1" value="598.8845013443995" />
+      <entry key="W1" value="791.6205506674233" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.367896294920234" />
-      <entry key="MS500" value="3.7438112609401073" />
-      <entry key="S2" value="5.83464287644383" />
-      <entry key="S5" value="6.515779079206608" />
-      <entry key="S10" value="7.114246166461973" />
-      <entry key="S30" value="9.516271947697692" />
-      <entry key="S60" value="11.260052829953388" />
-      <entry key="M2" value="13.187318632104928" />
-      <entry key="M5" value="21.8365046101877" />
-      <entry key="M10" value="65.32471259364455" />
-      <entry key="M15" value="127.1549682445915" />
-      <entry key="M30" value="307.63971813466276" />
-      <entry key="H1" value="574.359735803359" />
-      <entry key="H2" value="1031.328057426238" />
-      <entry key="H4" value="1804.1204574609355" />
-      <entry key="D1" value="3885.7525540253114" />
-      <entry key="W1" value="4957.415978554282" />
+      <entry key="MS100" value="0.01663078410083375" />
+      <entry key="MS500" value="0.4407550949285691" />
+      <entry key="S2" value="0.9035827668942543" />
+      <entry key="S5" value="1.485667188561413" />
+      <entry key="S10" value="2.019185083557467" />
+      <entry key="S30" value="2.806927662740106" />
+      <entry key="S60" value="4.446516794760232" />
+      <entry key="M2" value="10.478551179370358" />
+      <entry key="M5" value="35.212423282830535" />
+      <entry key="M10" value="77.63423674142558" />
+      <entry key="M15" value="125.90401031857319" />
+      <entry key="M30" value="287.09753040159836" />
+      <entry key="H1" value="563.4855195388212" />
+      <entry key="H2" value="1036.5736066904606" />
+      <entry key="H4" value="1828.007514689495" />
+      <entry key="D1" value="3992.8519661804294" />
+      <entry key="W1" value="5102.865357114228" />
     </decayedShown>
   </component>
   <component name="NoctuleProjectWorkspaceSettings">
@@ -522,7 +514,8 @@
     <MESSAGE value="Added scripts to automatically launch kernel in QEMU" />
     <MESSAGE value="Implemented terminal abstraction and disabled SIMD ISA extensions for x86_64" />
     <MESSAGE value="Implemented stack smash protection" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented stack smash protection" />
+    <MESSAGE value="Implemented basic GDT for x86_64" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented basic GDT for x86_64" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

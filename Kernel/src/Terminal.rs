@@ -61,7 +61,7 @@ impl Terminal {
                 }
                 self.ClearLine();
             } else {
-                self.PrintChar(c, self.m_CursorX, self.m_CursorY);
+                self.PrintCharAt(c, self.m_CursorX, self.m_CursorY);
 
                 if !self.SetCursor(self.m_CursorX + 1, self.m_CursorY) {
                     if !self.SetCursor(0, self.m_CursorY + 1) {
@@ -72,6 +72,7 @@ impl Terminal {
                             self.SetCursor(0, self.m_SizeY - 1);
                         }
                     }
+                    self.ClearLine();
                 }
             }
         }
@@ -80,6 +81,62 @@ impl Terminal {
     pub fn PrintLn(&mut self, text: &str) {
         self.Print(text);
         self.Print("\n")
+    }
+
+    pub fn PrintInt(&mut self, value: i64, base: u32) {
+        let mut buffer: [u8; 20] = [0; 20];
+        let mut index = 0;
+
+        let isNeg = value < 0;
+        let mut absValue = if isNeg { -value } else { value };
+
+        while absValue != 0 {
+            buffer[index] = (absValue%(base as i64)) as u8 + '0' as u8;
+            absValue /= base as i64;
+            index += 1;
+        }
+
+        if isNeg {
+            buffer[index] = '-' as u8;
+            index += 1;
+        }
+
+        if value == 0 {
+            buffer[0] = '0' as u8;
+            index += 1;
+        }
+
+        for i in (0..index).rev() {
+            self.PrintChar(buffer[i] as char)
+        }
+    }
+
+    pub fn PrintChar(&mut self, character: char) {
+        if character == '\n' {
+            if !self.SetCursor(self.m_CursorX, self.m_CursorY + 1) {
+                if self.m_Mode == Mode::Rollover {
+                    self.SetCursor(0, 0);
+                } else {
+                    self.AddLine();
+                    self.SetCursor(0, self.m_SizeY - 1);
+                }
+            }
+            self.ClearLine();
+        } else {
+            self.PrintCharAt(character, self.m_CursorX, self.m_CursorY);
+
+            if !self.SetCursor(self.m_CursorX + 1, self.m_CursorY) {
+                if !self.SetCursor(0, self.m_CursorY + 1) {
+                    if self.m_Mode == Mode::Rollover {
+                        self.SetCursor(0, 0);
+                    } else {
+                        self.AddLine();
+                        self.SetCursor(0, self.m_SizeY - 1);
+                    }
+                }
+                self.ClearLine();
+            }
+        }
     }
 
     pub fn SetCursor(&mut self, x: u32, y: u32) -> bool {
@@ -120,7 +177,7 @@ impl Terminal {
         }
     }
 
-    fn PrintChar(&self, character: char, x: u32, y: u32) {
+    fn PrintCharAt(&self, character: char, x: u32, y: u32) {
         self.PrintCharColor(character, x, y, self.m_ForegroundColor, self.m_BackgroundColor);
     }
 

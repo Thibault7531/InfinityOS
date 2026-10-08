@@ -104,6 +104,13 @@ pub extern "C" fn _start() -> ! {
     }
     terminal.PrintLn("Kernel initialized");
 
+    terminal.PrintInt(0123456789, 10);
+    terminal.PrintLn("");
+    terminal.PrintInt(-0123456789, 10);
+    terminal.PrintLn("");
+    terminal.PrintInt(-0, 10);
+    terminal.PrintLn("");
+
     Assembly::CPU::halt();
 
     terminal.PrintLn("Kernel resumed");
