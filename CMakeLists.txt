@@ -32,10 +32,10 @@ file(GLOB_RECURSE SourceFiles
 
 if (${CMAKE_SYSTEM_PROCESSOR} STREQUAL x86_64)
     file(GLOB_RECURSE x86_64AssemblyImplementations
-         "Platform/x86_64/Assembly/*.cpp"
+         "Platform/x86_64/*.cpp"
+         "Platform/x86_64/*.S"
     )
     add_executable(InfinityOS.elf
-                   Platform/x86_64/boot.S
                    ${SourceFiles}
                    ${x86_64AssemblyImplementations}
     )
@@ -49,10 +49,10 @@ if (${CMAKE_SYSTEM_PROCESSOR} STREQUAL x86_64)
     )
 elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL aarch64)
     file(GLOB_RECURSE AArch64AssemblyImplementations
-         "Platform/AArch64/Assembly/*.cpp"
+         "Platform/AArch64/*.cpp"
+         "Platform/AArch64/*.S"
     )
     add_executable(InfinityOS.elf
-                   Platform/AArch64/boot.S
                    ${SourceFiles}
                    ${AArch64AssemblyImplementations}
     )
@@ -66,7 +66,10 @@ elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL aarch64)
     )
 endif ()
 
-target_include_directories(InfinityOS.elf PUBLIC Kernel)
+target_include_directories(InfinityOS.elf PUBLIC
+                           Kernel
+                           Vendor/font8x16
+)
 
 set(ISO_DIR "${CMAKE_BINARY_DIR}/iso_root")
 set(ISO_IMAGE "${CMAKE_BINARY_DIR}/InfinityOS.iso")
