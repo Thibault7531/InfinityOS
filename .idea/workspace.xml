@@ -41,8 +41,38 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Implemented basic GDT for x86_64">
+      <change beforePath="$PROJECT_DIR$/.cargo/config.toml" beforeDir="false" afterPath="$PROJECT_DIR$/.cargo/config.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitmodules" beforeDir="false" afterPath="$PROJECT_DIR$/.gitmodules" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakePresets.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Docs/REPORT.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Core/Assembly/CPU.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Core/Assembly/IO.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Core/Entrypoint/main.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Core/GDT/GDT.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Graphics/Framebuffer.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Graphics/Framebuffer.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Limine/limine.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Terminal/Terminal.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/Terminal/Terminal.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/AArch64/Core/Assembly/CPU.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/AArch64/Core/Assembly/IO.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/AArch64/Core/GDT/GDT.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/AArch64/boot.S" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/x86_64/Core/Assembly/CPU.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/x86_64/Core/Assembly/IO.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/x86_64/Core/GDT/GDT.S" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/x86_64/Core/GDT/GDT.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Platform/x86_64/boot.S" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Toolchains/AArch64.cmake" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Toolchains/x86_64.cmake" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Vendor/CMakeLists.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Vendor/font8x16" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/build-aarch64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/Scripts/build-aarch64.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/build-x86_64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/Scripts/build-x86_64.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run-aarch64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/Scripts/run-aarch64.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run-x86_64.sh" beforeDir="false" afterPath="$PROJECT_DIR$/Scripts/run-x86_64.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,61 +131,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.574397454639715E-66" />
-      <entry key="S2" value="4.7367256972098264E-17" />
-      <entry key="S5" value="4.3334898773849756E-7" />
-      <entry key="S10" value="9.282756687066855E-4" />
-      <entry key="S30" value="0.1691462175052772" />
-      <entry key="S60" value="0.7599782705990558" />
-      <entry key="M2" value="2.8353743375858533" />
-      <entry key="M5" value="15.963925279057047" />
-      <entry key="M10" value="46.13674371494218" />
-      <entry key="M15" value="84.54099334040001" />
-      <entry key="M30" value="220.0029760711392" />
-      <entry key="H1" value="457.2081235183762" />
-      <entry key="H2" value="860.6710241502066" />
-      <entry key="H4" value="1536.9745978562473" />
-      <entry key="D1" value="3390.9312834200437" />
-      <entry key="W1" value="4312.330492509452" />
+      <entry key="MS100" value="1.0000000941802636" />
+      <entry key="MS500" value="1.039336161672027" />
+      <entry key="S2" value="1.445346450303381" />
+      <entry key="S5" value="1.723572135439679" />
+      <entry key="S10" value="1.852725419651496" />
+      <entry key="S30" value="2.0970834433030774" />
+      <entry key="S60" value="2.6027855742351234" />
+      <entry key="M2" value="4.279922345922352" />
+      <entry key="M5" value="15.80404258850849" />
+      <entry key="M10" value="44.52608513322503" />
+      <entry key="M15" value="81.86929788718697" />
+      <entry key="M30" value="215.5521207109237" />
+      <entry key="H1" value="452.41841224235606" />
+      <entry key="H2" value="856.3154568682244" />
+      <entry key="H4" value="1533.3962332108654" />
+      <entry key="D1" value="3391.5089386615605" />
+      <entry key="W1" value="4314.890306874772" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000385151158" />
-      <entry key="MS500" value="1.0328947236257804" />
-      <entry key="S2" value="1.4287089957972572" />
-      <entry key="S5" value="1.8416224938348806" />
-      <entry key="S10" value="2.368271689707128" />
-      <entry key="S30" value="3.8664783300037757" />
-      <entry key="S60" value="5.446601212113902" />
-      <entry key="M2" value="8.08554812136411" />
-      <entry key="M5" value="15.791902735811052" />
-      <entry key="M10" value="25.942243012905013" />
-      <entry key="M15" value="34.22911148241169" />
-      <entry key="M30" value="57.13606087842112" />
-      <entry key="H1" value="96.44111921811488" />
-      <entry key="H2" value="167.53948238387483" />
-      <entry key="H4" value="284.7895389024258" />
-      <entry key="D1" value="605.9906653143163" />
-      <entry key="W1" value="799.4517966499748" />
+      <entry key="MS100" value="8.625795901438465E-269" />
+      <entry key="MS500" value="2.5189287955503835E-54" />
+      <entry key="S2" value="5.645907223457875E-14" />
+      <entry key="S5" value="8.015241165089833E-6" />
+      <entry key="S10" value="0.004940711726849879" />
+      <entry key="S30" value="0.4940469748350807" />
+      <entry key="S60" value="1.9469370523925307" />
+      <entry key="M2" value="4.834177939363513" />
+      <entry key="M5" value="12.85522631772325" />
+      <entry key="M10" value="23.406159298647673" />
+      <entry key="M15" value="31.960290245898793" />
+      <entry key="M30" value="55.21001180324778" />
+      <entry key="H1" value="94.80167571684302" />
+      <entry key="H2" value="166.10934106673625" />
+      <entry key="H4" value="283.57143144453096" />
+      <entry key="D1" value="605.5579008630023" />
+      <entry key="W1" value="799.3702111748578" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.8298325198917249E-6" />
-      <entry key="MS500" value="0.08246403039588024" />
-      <entry key="S2" value="0.8443782094291219" />
-      <entry key="S5" value="1.5203152529198694" />
-      <entry key="S10" value="2.1650329546564113" />
-      <entry key="S30" value="3.9213700010886914" />
-      <entry key="S60" value="6.119671461625497" />
-      <entry key="M2" value="10.845470944532025" />
-      <entry key="M5" value="31.666254724189447" />
-      <entry key="M10" value="71.9876790396091" />
-      <entry key="M15" value="118.68526649453345" />
-      <entry key="M30" value="277.069076435509" />
-      <entry key="H1" value="553.5935451267026" />
-      <entry key="H2" value="1028.1633194035628" />
-      <entry key="H4" value="1821.7241184167954" />
-      <entry key="D1" value="3996.907815807641" />
-      <entry key="W1" value="5111.779626890102" />
+      <entry key="MS100" value="0.939522775703588" />
+      <entry key="MS500" value="1.018123002975442" />
+      <entry key="S2" value="1.41486401182706" />
+      <entry key="S5" value="1.7042063866311583" />
+      <entry key="S10" value="1.845885413362245" />
+      <entry key="S30" value="2.5721335853793024" />
+      <entry key="S60" value="4.516228395115557" />
+      <entry key="M2" value="9.067670576660074" />
+      <entry key="M5" value="28.585789230950212" />
+      <entry key="M10" value="67.84957390960146" />
+      <entry key="M15" value="113.75017882408926" />
+      <entry key="M30" value="270.6944323030672" />
+      <entry key="H1" value="547.1652879228284" />
+      <entry key="H2" value="1022.3779889166373" />
+      <entry key="H4" value="1816.9278051244178" />
+      <entry key="D1" value="3997.052714629394" />
+      <entry key="W1" value="5114.2578557574625" />
     </decayedShown>
   </component>
   <component name="NoctuleProjectWorkspaceSettings">
@@ -197,58 +227,58 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;CMake Application.InfinityOS.bin.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Debug.InfinityOS.executor&quot;: &quot;Debug&quot;,
-    &quot;Cargo.Run AArch64.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Run infinityos-kernel.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Run x86_64.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Run.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.build.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Native Application.Boot x86_64.executor&quot;: &quot;Run&quot;,
-    &quot;Native Application.Boot.executor&quot;: &quot;Run&quot;,
-    &quot;Native Application.InfinityOS x86_64.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.west.config.association.type.startup.service&quot;: &quot;true&quot;,
-    &quot;SHELLCHECK.PATH&quot;: &quot;I do mind&quot;,
-    &quot;Shell Script.Boot x86_64.executor&quot;: &quot;Run&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;rust-port&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/thibi/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin&quot;,
-    &quot;noctule.objc.editor.fileType.hide&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
-    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;language.rust&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "CMake Application.InfinityOS.bin.executor": "Run",
+    "CMake Debug.InfinityOS.executor": "Debug",
+    "Cargo.Run AArch64.executor": "Run",
+    "Cargo.Run infinityos-kernel.executor": "Run",
+    "Cargo.Run x86_64.executor": "Run",
+    "Cargo.Run.executor": "Run",
+    "Cargo.build.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Native Application.Boot x86_64.executor": "Run",
+    "Native Application.Boot.executor": "Run",
+    "Native Application.InfinityOS x86_64.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.rust.reset.selective.auto.import": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "RunOnceActivity.west.config.association.type.startup.service": "true",
+    "SHELLCHECK.PATH": "I do mind",
+    "Shell Script.Boot x86_64.executor": "Run",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "/home/thibi/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin",
+    "noctule.objc.editor.fileType.hide": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
+    "org.rust.first.attach.projects": "true",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "language.rust",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/Toolchains" />
@@ -268,7 +298,7 @@
       <command value="cargo build" />
     </option>
   </component>
-  <component name="RunManager" selected="Cargo.Run x86_64">
+  <component name="RunManager" selected="Cargo.Run AArch64">
     <configuration name="InfinityOS" type="CMakeListConfigurationType" factoryName="CMakeListConfigurationFactory" temporary="true">
       <method v="2" />
     </configuration>
@@ -355,8 +385,8 @@
     </configuration>
     <list>
       <item itemvalue="Cargo.Run AArch64" />
-      <item itemvalue="Cargo.Run infinityos-kernel" />
       <item itemvalue="Cargo.Run x86_64" />
+      <item itemvalue="Cargo.Run infinityos-kernel" />
       <item itemvalue="Cargo.build" />
     </list>
     <recent_temporary>
@@ -433,6 +463,7 @@
       <workItem from="1790058019491" duration="9000" />
       <workItem from="1791636000060" duration="871000" />
       <workItem from="1791657455888" duration="217000" />
+      <workItem from="1791657844249" duration="170000" />
     </task>
     <task id="LOCAL-00001" summary="Created basic kernel which prints on screen">
       <option name="closed" value="true" />
