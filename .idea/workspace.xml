@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+  </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="auto" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="InfinityOS" targetName="InfinityOS.elf" />
+      <config projectName="InfinityOS" targetName="InfinityOS-Boot" />
+      <config projectName="InfinityOS" targetName="InfinityOS-ISO" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="false" CONFIG_NAME="Debug" />
+      <configuration PROFILE_NAME="Debug-x86_64" PROFILE_DISPLAY_NAME="Debug x86_64" ENABLED="true" FROM_PRESET="true" />
+      <configuration PROFILE_NAME="Debug-AArch64" PROFILE_DISPLAY_NAME="Debug AArch64" ENABLED="true" FROM_PRESET="true" />
+    </configurations>
+  </component>
+  <component name="CargoProjects">
+    <cargoProject FILE="$PROJECT_DIR$/Cargo.toml">
+      <package file="$PROJECT_DIR$/Kernel">
+        <feature name="default" enabled="true" />
+      </package>
+    </cargoProject>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Implemented basic GDT for x86_64">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Kernel/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/main.rs" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_/home/thibi/dev/InfinityOS" value="3HdcKEGJgsynU18WvkBod3Zlky5" />
+    </persistenceIdMap>
+  </component>
+  <component name="CurrentDebugProfile">
+    <option name="debugProfileId" value="fe94ec33-c0fa-429f-aaf0-4d7a321c2c8e" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="320" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CMakeLists.txt" />
+        <option value="Rust File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="DONT_SYNC" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Thibault7531&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Thibault7531/InfinityOS.git&quot;,
+    &quot;accountId&quot;: &quot;68632257-6baa-4ae0-a2bc-4c73045e0923&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Kernel/Cargo.toml" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="GMkLG1v1" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.574397454639715E-66" />
+      <entry key="S2" value="4.7367256972098264E-17" />
+      <entry key="S5" value="4.3334898773849756E-7" />
+      <entry key="S10" value="9.282756687066855E-4" />
+      <entry key="S30" value="0.1691462175052772" />
+      <entry key="S60" value="0.7599782705990558" />
+      <entry key="M2" value="2.8353743375858533" />
+      <entry key="M5" value="15.963925279057047" />
+      <entry key="M10" value="46.13674371494218" />
+      <entry key="M15" value="84.54099334040001" />
+      <entry key="M30" value="220.0029760711392" />
+      <entry key="H1" value="457.2081235183762" />
+      <entry key="H2" value="860.6710241502066" />
+      <entry key="H4" value="1536.9745978562473" />
+      <entry key="D1" value="3390.9312834200437" />
+      <entry key="W1" value="4312.330492509452" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0000000385151158" />
+      <entry key="MS500" value="1.0328947236257804" />
+      <entry key="S2" value="1.4287089957972572" />
+      <entry key="S5" value="1.8416224938348806" />
+      <entry key="S10" value="2.368271689707128" />
+      <entry key="S30" value="3.8664783300037757" />
+      <entry key="S60" value="5.446601212113902" />
+      <entry key="M2" value="8.08554812136411" />
+      <entry key="M5" value="15.791902735811052" />
+      <entry key="M10" value="25.942243012905013" />
+      <entry key="M15" value="34.22911148241169" />
+      <entry key="M30" value="57.13606087842112" />
+      <entry key="H1" value="96.44111921811488" />
+      <entry key="H2" value="167.53948238387483" />
+      <entry key="H4" value="284.7895389024258" />
+      <entry key="D1" value="605.9906653143163" />
+      <entry key="W1" value="799.4517966499748" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.8298325198917249E-6" />
+      <entry key="MS500" value="0.08246403039588024" />
+      <entry key="S2" value="0.8443782094291219" />
+      <entry key="S5" value="1.5203152529198694" />
+      <entry key="S10" value="2.1650329546564113" />
+      <entry key="S30" value="3.9213700010886914" />
+      <entry key="S60" value="6.119671461625497" />
+      <entry key="M2" value="10.845470944532025" />
+      <entry key="M5" value="31.666254724189447" />
+      <entry key="M10" value="71.9876790396091" />
+      <entry key="M15" value="118.68526649453345" />
+      <entry key="M30" value="277.069076435509" />
+      <entry key="H1" value="553.5935451267026" />
+      <entry key="H2" value="1028.1633194035628" />
+      <entry key="H4" value="1821.7241184167954" />
+      <entry key="D1" value="3996.907815807641" />
+      <entry key="W1" value="5111.779626890102" />
+    </decayedShown>
+  </component>
+  <component name="NoctuleProjectWorkspaceSettings">
+    <option name="migratedAutodetectionSetting" value="true" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="AISelfReview" />
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2026" />
+    <option name="minorVersion" value="1" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3BPRMUlQuIKY0gIrY0Nig8fFPwK" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+  </component>
+  <component name="ProjectStatusUIService">{
+  &quot;uiKindId&quot;: &quot;Widget&quot;
+}</component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;CMake Application.InfinityOS.bin.executor&quot;: &quot;Run&quot;,
+    &quot;CMake Debug.InfinityOS.executor&quot;: &quot;Debug&quot;,
+    &quot;Cargo.Run AArch64.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run infinityos-kernel.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run x86_64.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.build.executor&quot;: &quot;Run&quot;,
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Native Application.Boot x86_64.executor&quot;: &quot;Run&quot;,
+    &quot;Native Application.Boot.executor&quot;: &quot;Run&quot;,
+    &quot;Native Application.InfinityOS x86_64.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.west.config.association.type.startup.service&quot;: &quot;true&quot;,
+    &quot;SHELLCHECK.PATH&quot;: &quot;I do mind&quot;,
+    &quot;Shell Script.Boot x86_64.executor&quot;: &quot;Run&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;rust-port&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/thibi/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin&quot;,
+    &quot;noctule.objc.editor.fileType.hide&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
+    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;language.rust&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Toolchains" />
+      <recent name="$PROJECT_DIR$/Platform/AArch64" />
+      <recent name="$PROJECT_DIR$/Platform/AArch64/Assembly" />
+      <recent name="$PROJECT_DIR$/Platform/x86_64" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Kernel/src/Graphics" />
+      <recent name="$PROJECT_DIR$/Kernel/Limine" />
+      <recent name="$PROJECT_DIR$/Toolchains" />
+      <recent name="$PROJECT_DIR$/Kernel/Entrypoint" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="cargo build" />
+    </option>
+  </component>
+  <component name="RunManager" selected="Cargo.Run x86_64">
+    <configuration name="InfinityOS" type="CMakeListConfigurationType" factoryName="CMakeListConfigurationFactory" temporary="true">
+      <method v="2" />
+    </configuration>
+    <configuration name="InfinityOS-Boot" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="InfinityOS" TARGET_NAME="InfinityOS-Boot" CONFIG_NAME="Debug-x86_64">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="InfinityOS-ISO" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="InfinityOS" TARGET_NAME="InfinityOS-ISO" CONFIG_NAME="Debug-x86_64">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="InfinityOS.elf" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="InfinityOS" TARGET_NAME="InfinityOS.elf" CONFIG_NAME="Debug-x86_64" RUN_TARGET_PROJECT_NAME="InfinityOS" RUN_TARGET_NAME="InfinityOS.elf">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Run AArch64" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+      <option name="buildProfileId" value="dev" />
+      <option name="command" value="run --target aarch64.json" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Run infinityos-kernel" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="command" value="run --package infinityos-kernel --bin infinityos-kernel" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Run x86_64" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+      <option name="command" value="run --target x86_64.json" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="build" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="buildProfileId" value="dev" />
+      <option name="command" value="build -Zjson-target-spec" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Cargo.Run AArch64" />
+      <item itemvalue="Cargo.Run infinityos-kernel" />
+      <item itemvalue="Cargo.Run x86_64" />
+      <item itemvalue="Cargo.build" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Cargo.Run infinityos-kernel" />
+        <item itemvalue="Cargo.Run infinityos-kernel" />
+        <item itemvalue="Cargo.build" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="RustProjectSettings">
+    <option name="toolchainHomeDirectory" value="$USER_HOME$/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin" />
+  </component>
+  <component name="SelectedDebugProfileService">{
+  &quot;profileIdByStamp&quot;: [
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Debug.InfinityOS&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug-x86_64&quot;
+      },
+      &quot;second&quot;: &quot;fe94ec33-c0fa-429f-aaf0-4d7a321c2c8e&quot;
+    },
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;Cargo.build&quot;
+      },
+      &quot;second&quot;: &quot;fe94ec33-c0fa-429f-aaf0-4d7a321c2c8e&quot;
+    },
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.InfinityOS-Boot&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug-x86_64&quot;
+      },
+      &quot;second&quot;: &quot;fe94ec33-c0fa-429f-aaf0-4d7a321c2c8e&quot;
+    },
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.InfinityOS-Boot&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug-AArch64&quot;
+      },
+      &quot;second&quot;: &quot;fe94ec33-c0fa-429f-aaf0-4d7a321c2c8e&quot;
+    },
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;Cargo.Run infinityos-kernel&quot;
+      },
+      &quot;second&quot;: &quot;fe94ec33-c0fa-429f-aaf0-4d7a321c2c8e&quot;
+    }
+  ],
+  &quot;modificationCount&quot;: 37
+}</component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="" />
+      <created>1774388670561</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774388670561</updated>
+      <workItem from="1774388671590" duration="4825000" />
+      <workItem from="1774539607372" duration="91000" />
+      <workItem from="1778355885112" duration="5404000" />
+      <workItem from="1778442158364" duration="1826000" />
+      <workItem from="1778444521911" duration="1321000" />
+      <workItem from="1778487945889" duration="18000" />
+      <workItem from="1778512400759" duration="7000" />
+      <workItem from="1785615358039" duration="1156000" />
+      <workItem from="1786131390570" duration="5900000" />
+      <workItem from="1786201323654" duration="11366000" />
+      <workItem from="1787402589655" duration="69000" />
+      <workItem from="1789503217080" duration="582000" />
+      <workItem from="1789560571730" duration="34000" />
+      <workItem from="1790016070070" duration="446000" />
+      <workItem from="1790022404557" duration="812000" />
+      <workItem from="1790058019491" duration="9000" />
+      <workItem from="1791636000060" duration="871000" />
+      <workItem from="1791657455888" duration="217000" />
+    </task>
+    <task id="LOCAL-00001" summary="Created basic kernel which prints on screen">
+      <option name="closed" value="true" />
+      <created>1774393489654</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1774393489654</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Added terminal abstraction and printing support to kernel">
+      <option name="closed" value="true" />
+      <created>1778361267947</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1778361267947</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Added color support for the terminal">
+      <option name="closed" value="true" />
+      <created>1778443963662</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1778443963663</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Added support for terminal modes with newline and rollover handling">
+      <option name="closed" value="true" />
+      <created>1778445834081</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1778445834081</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Added arm32 target">
+      <option name="closed" value="true" />
+      <created>1786202238704</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1786202238704</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Added 64 bits support through limine boot protocol">
+      <option name="closed" value="true" />
+      <created>1786384722465</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1786384722465</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Added ability to print integers in terminal">
+      <option name="closed" value="true" />
+      <created>1790023203422</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1790023203422</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.s" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Created basic kernel which prints on screen" />
+    <MESSAGE value="Added terminal abstraction and printing support to kernel" />
+    <MESSAGE value="Added color support for the terminal" />
+    <MESSAGE value="Added support for terminal modes with newline and rollover handling" />
+    <MESSAGE value="Added arm32 target" />
+    <MESSAGE value="Added 64 bits support through limine boot protocol" />
+    <MESSAGE value="Added ability to print integers in terminal" />
+    <MESSAGE value="Fixed framebuffer out of bounds access and finished porting framebuffer implementation." />
+    <MESSAGE value="Added scripts to automatically launch kernel in QEMU" />
+    <MESSAGE value="Implemented terminal abstraction and disabled SIMD ISA extensions for x86_64" />
+    <MESSAGE value="Implemented stack smash protection" />
+    <MESSAGE value="Implemented basic GDT for x86_64" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented basic GDT for x86_64" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

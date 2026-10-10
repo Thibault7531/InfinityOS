@@ -1,0 +1,18 @@
+[unstable]
+build-std-features = ["compiler-builtins-mem"]
+build-std = ["core", "alloc", "compiler_builtins"]
+unstable-options = true
+json-target-spec = true
+
+[build]
+#target = "x86_64.json"
+
+[target.x86_64]
+runner = "scripts/run-x86_64.sh"
+linker = "ld.lld"
+rustflags = ["-C", "link-arg=-TPlatform/x86_64/linker.ld", "-Z", "stack-protector=strong"]
+
+[target.aarch64]
+runner = "scripts/run-aarch64.sh"
+linker = "ld.lld"
+rustflags = ["-C", "link-arg=-TPlatform/AArch64/linker.ld", "-Z", "stack-protector=strong"]
