@@ -42,7 +42,6 @@
   <component name="ChangeListManager">
     <list default="true" id="fbc17134-35ab-4e50-ab04-52c5e384e928" name="Changes" comment="Implemented basic GDT for x86_64">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Kernel/src/Terminal.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/Terminal.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Kernel/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/Kernel/src/main.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -62,7 +61,8 @@
     <option name="debugProfileId" value="fe94ec33-c0fa-429f-aaf0-4d7a321c2c8e" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="44" />
+    <option name="cachedIndexableFilesCount" value="320" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
   <component name="FileTemplateManagerImpl">
@@ -75,6 +75,7 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="DONT_SYNC" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -100,61 +101,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000006327727" />
-      <entry key="S10" value="1.0000281127015485" />
-      <entry key="S30" value="1.0649938423452319" />
-      <entry key="S60" value="1.7415528769084068" />
-      <entry key="M2" value="5.201793734432238" />
-      <entry key="M5" value="22.13231074718325" />
-      <entry key="M10" value="54.986099575485675" />
-      <entry key="M15" value="95.40965507189814" />
-      <entry key="M30" value="234.2394657030599" />
-      <entry key="H1" value="471.8086348931587" />
-      <entry key="H2" value="874.168875489761" />
-      <entry key="H4" value="1548.7563539127714" />
-      <entry key="D1" value="3393.9815216526" />
-      <entry key="W1" value="4311.247455413932" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.574397454639715E-66" />
+      <entry key="S2" value="4.7367256972098264E-17" />
+      <entry key="S5" value="4.3334898773849756E-7" />
+      <entry key="S10" value="9.282756687066855E-4" />
+      <entry key="S30" value="0.1691462175052772" />
+      <entry key="S60" value="0.7599782705990558" />
+      <entry key="M2" value="2.8353743375858533" />
+      <entry key="M5" value="15.963925279057047" />
+      <entry key="M10" value="46.13674371494218" />
+      <entry key="M15" value="84.54099334040001" />
+      <entry key="M30" value="220.0029760711392" />
+      <entry key="H1" value="457.2081235183762" />
+      <entry key="H2" value="860.6710241502066" />
+      <entry key="H4" value="1536.9745978562473" />
+      <entry key="D1" value="3390.9312834200437" />
+      <entry key="W1" value="4312.330492509452" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.0605226578275135E-22" />
-      <entry key="MS500" value="5.5670563966888035E-5" />
-      <entry key="S2" value="0.13811985272474303" />
-      <entry key="S5" value="0.6835327586417932" />
-      <entry key="S10" value="1.168846731859338" />
-      <entry key="S30" value="1.8157036276309229" />
-      <entry key="S60" value="2.76199610202458" />
-      <entry key="M2" value="5.34692929463914" />
-      <entry key="M5" value="13.17994155592226" />
-      <entry key="M10" value="22.74506273459618" />
-      <entry key="M15" value="30.58194307447579" />
-      <entry key="M30" value="52.92831316699309" />
-      <entry key="H1" value="91.73222065746687" />
-      <entry key="H2" value="162.45158966279848" />
-      <entry key="H4" value="279.2909521750073" />
-      <entry key="D1" value="598.8845013443995" />
-      <entry key="W1" value="791.6205506674233" />
+      <entry key="MS100" value="1.0000000385151158" />
+      <entry key="MS500" value="1.0328947236257804" />
+      <entry key="S2" value="1.4287089957972572" />
+      <entry key="S5" value="1.8416224938348806" />
+      <entry key="S10" value="2.368271689707128" />
+      <entry key="S30" value="3.8664783300037757" />
+      <entry key="S60" value="5.446601212113902" />
+      <entry key="M2" value="8.08554812136411" />
+      <entry key="M5" value="15.791902735811052" />
+      <entry key="M10" value="25.942243012905013" />
+      <entry key="M15" value="34.22911148241169" />
+      <entry key="M30" value="57.13606087842112" />
+      <entry key="H1" value="96.44111921811488" />
+      <entry key="H2" value="167.53948238387483" />
+      <entry key="H4" value="284.7895389024258" />
+      <entry key="D1" value="605.9906653143163" />
+      <entry key="W1" value="799.4517966499748" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.01663078410083375" />
-      <entry key="MS500" value="0.4407550949285691" />
-      <entry key="S2" value="0.9035827668942543" />
-      <entry key="S5" value="1.485667188561413" />
-      <entry key="S10" value="2.019185083557467" />
-      <entry key="S30" value="2.806927662740106" />
-      <entry key="S60" value="4.446516794760232" />
-      <entry key="M2" value="10.478551179370358" />
-      <entry key="M5" value="35.212423282830535" />
-      <entry key="M10" value="77.63423674142558" />
-      <entry key="M15" value="125.90401031857319" />
-      <entry key="M30" value="287.09753040159836" />
-      <entry key="H1" value="563.4855195388212" />
-      <entry key="H2" value="1036.5736066904606" />
-      <entry key="H4" value="1828.007514689495" />
-      <entry key="D1" value="3992.8519661804294" />
-      <entry key="W1" value="5102.865357114228" />
+      <entry key="MS100" value="1.8298325198917249E-6" />
+      <entry key="MS500" value="0.08246403039588024" />
+      <entry key="S2" value="0.8443782094291219" />
+      <entry key="S5" value="1.5203152529198694" />
+      <entry key="S10" value="2.1650329546564113" />
+      <entry key="S30" value="3.9213700010886914" />
+      <entry key="S60" value="6.119671461625497" />
+      <entry key="M2" value="10.845470944532025" />
+      <entry key="M5" value="31.666254724189447" />
+      <entry key="M10" value="71.9876790396091" />
+      <entry key="M15" value="118.68526649453345" />
+      <entry key="M30" value="277.069076435509" />
+      <entry key="H1" value="553.5935451267026" />
+      <entry key="H2" value="1028.1633194035628" />
+      <entry key="H4" value="1821.7241184167954" />
+      <entry key="D1" value="3996.907815807641" />
+      <entry key="W1" value="5111.779626890102" />
     </decayedShown>
   </component>
   <component name="NoctuleProjectWorkspaceSettings">
@@ -231,7 +232,7 @@
     &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;rust-port&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/thibi/dev/InfinityOS&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/thibi/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin&quot;,
     &quot;noctule.objc.editor.fileType.hide&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
@@ -243,7 +244,7 @@
     &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
     &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
     &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;language.rust.build.tool.cargo&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;language.rust&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -267,7 +268,7 @@
       <command value="cargo build" />
     </option>
   </component>
-  <component name="RunManager" selected="Cargo.Run AArch64">
+  <component name="RunManager" selected="Cargo.Run x86_64">
     <configuration name="InfinityOS" type="CMakeListConfigurationType" factoryName="CMakeListConfigurationFactory" temporary="true">
       <method v="2" />
     </configuration>
@@ -354,8 +355,8 @@
     </configuration>
     <list>
       <item itemvalue="Cargo.Run AArch64" />
-      <item itemvalue="Cargo.Run x86_64" />
       <item itemvalue="Cargo.Run infinityos-kernel" />
+      <item itemvalue="Cargo.Run x86_64" />
       <item itemvalue="Cargo.build" />
     </list>
     <recent_temporary>
@@ -367,7 +368,7 @@
     </recent_temporary>
   </component>
   <component name="RustProjectSettings">
-    <option name="toolchainHomeDirectory" value="$USER_HOME$/.cargo/bin" />
+    <option name="toolchainHomeDirectory" value="$USER_HOME$/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin" />
   </component>
   <component name="SelectedDebugProfileService">{
   &quot;profileIdByStamp&quot;: [
@@ -430,6 +431,8 @@
       <workItem from="1790016070070" duration="446000" />
       <workItem from="1790022404557" duration="812000" />
       <workItem from="1790058019491" duration="9000" />
+      <workItem from="1791636000060" duration="871000" />
+      <workItem from="1791657455888" duration="217000" />
     </task>
     <task id="LOCAL-00001" summary="Created basic kernel which prints on screen">
       <option name="closed" value="true" />

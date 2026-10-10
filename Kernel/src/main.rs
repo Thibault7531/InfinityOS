@@ -1,5 +1,9 @@
 #![no_std]
 #![no_main]
+#![allow(non_snake_case)]
+#![allow(dead_code)]
+#![allow(unreachable_code)]
+#![allow(unsafe_op_in_unsafe_fn)]
 #![cfg_attr(target_arch = "aarch64", feature(stdarch_aarch64_rand))]
 
 use core::panic::PanicInfo;
@@ -98,7 +102,7 @@ pub extern "C" fn _start() -> ! {
     terminal.PrintLn("InfinityOS Rusty Edition - Experimental cross-platform rust kernel");
     terminal.SetColor(0, 0, 0, 255, 255, 255);
     unsafe {
-        if (__stack_chk_guard != 0x595a_5a59_5a5a_595a) {
+        if __stack_chk_guard != 0x595a_5a59_5a5a_595a {
             terminal.PrintLn("Stack canary randomized successfully")
         }
     }
