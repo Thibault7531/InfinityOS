@@ -27,4 +27,4 @@ xorriso -as mkisofs \
 
 echo "ISO created: $ISO_FILE"
 
-qemu-system-aarch64 -bios /usr/share/ovmf/aarch64/QEMU_EFI.fd -cdrom build/aarch64/InfinityOS.iso -serial stdio -M virt -cpu cortex-a72 -m 1G -device ramfb -device qemu-xhci -device usb-kbd
+qemu-system-aarch64 -bios /usr/share/ovmf/aarch64/QEMU_EFI.fd -cdrom build/aarch64/InfinityOS.iso -serial stdio -M virt -cpu cortex-a72 -m 4G -device ramfb -device qemu-xhci -device usb-kbd

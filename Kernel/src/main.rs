@@ -22,6 +22,10 @@ pub static _START_MARKER: limine::RequestsStartMarker = limine::RequestsStartMar
 pub static BASE_REVISION: limine::BaseRevision = limine::BaseRevision::with_revision(6);
 
 #[used]
+#[unsafe(link_section = ".limine_requests")]
+pub static MEMORY_MAP_RESPONSE: limine::request::MemmapRequest = limine::request::MemmapRequest::new();
+
+#[used]
 #[unsafe(link_section = ".limine_requests_end")]
 pub static _END_MARKER: limine::RequestsEndMarker = limine::RequestsEndMarker::new();
 
@@ -108,12 +112,35 @@ pub extern "C" fn _start() -> ! {
     }
     terminal.PrintLn("Kernel initialized");
 
-    terminal.PrintInt(0123456789, 10);
-    terminal.PrintLn("");
-    terminal.PrintInt(-0123456789, 10);
-    terminal.PrintLn("");
-    terminal.PrintInt(-0, 10);
-    terminal.PrintLn("");
+    terminal.PrintLn("Detecting memory map");
+    if let None = MEMORY_MAP_RESPONSE.response()
+    {
+        panic!("Failed to detect memory map");
+    }
+    let memoryMap = MEMORY_MAP_RESPONSE.response().unwrap();
+    let mut freeMemory = 0u64;
+    let mut allMemory = 0u64;
+    for entry in memoryMap.entries().iter() {
+        if entry.type_ == limine::memmap::MEMMAP_USABLE
+        {
+            freeMemory += entry.length;
+            allMemory += entry.length;
+        }
+        if entry.type_ == limine::memmap::MEMMAP_BOOTLOADER_RECLAIMABLE
+        {
+            allMemory += entry.length;
+        }
+        if entry.type_ == limine::memmap::MEMMAP_ACPI_RECLAIMABLE
+        {
+            allMemory += entry.length;
+        }
+    }
+    terminal.Print("Memory installed: ");
+    terminal.PrintInt((allMemory/1024/1024) as i64, 10);
+    terminal.PrintLn(" Mio");
+    terminal.Print("Usable memory: ");
+    terminal.PrintInt((freeMemory/1024/1024) as i64, 10);
+    terminal.PrintLn(" Mio");
 
     Assembly::CPU::halt();
 
